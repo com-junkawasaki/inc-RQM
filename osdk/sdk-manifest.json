@@ -1,0 +1,98 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.com-junkawasaki-inc-rqm-v1",
+  "ontologyApiName": "comJunkawasakiIncRqm",
+  "ontologySha256": "8ea7ba4454b67246c9f1d4f0bdf37c50fd1de3ae7b08761fcc8dbf8ab9f76e6c",
+  "ontologyMetadataSha256": "bb059d111c797d7637ca1e1e9cb0c646ab55daab72362ce45b155b9e10be8367",
+  "sdkTreeSha256": "d344615356b4d516eea188b5560a3bd7c61a735fb75b52b2a29e7ad567632d60",
+  "fileCount": 22,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "a30bdb8f07ca7289a720d110594b0ee4502ed3b0bafc8e35c57d9225bca1f8b5"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "fbbe99bfe333aaaee4189b537e5b26a96f3d9307ebca7c9c7386c83532a24069"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "74411d26f40d1877bf0ab398bfe3947925b6400a44bccd3479d6ced8d209f29a"
+    },
+    {
+      "path": "sdk/ontology/actions/certifyLatticeCell.ts",
+      "sha256": "ea0e3d024742e11c4dbf8930abe470a3f6566f0913dda8f3baf08492e7bc2f93"
+    },
+    {
+      "path": "sdk/ontology/actions/computePlaquettePhase.ts",
+      "sha256": "64b8a4fdacb887fae3ebebe36c849d1da8148509d4ad54482aaa584eae6bfa29"
+    },
+    {
+      "path": "sdk/ontology/actions/deriveDiscreteMaxwell.ts",
+      "sha256": "9780533ee0c00c9ffe51eeff999896769f5651b80bff5a2eeeb9ebf28df029e1"
+    },
+    {
+      "path": "sdk/ontology/actions/recordStabilityVerification.ts",
+      "sha256": "1ae0e00689c8e3ebc97feb54ba3a437fb5831c8cc5f9c573bc27be7c65418550"
+    },
+    {
+      "path": "sdk/ontology/actions/updateGlobalErrorBound.ts",
+      "sha256": "875126a815d5ddc1e03364d9f8f8e694b0e97a6d409f229f3e4ea49fe29b68f3"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyRefinementCommuting.ts",
+      "sha256": "992b66997dbd11124dd7d9c0d3c45a24bea1475c336c1aa567dbd7018d3abb11"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "b84703b43509fde7f10ec778a146f52ebe270e8cfe4e78d5b1e2c04014079a0a"
+    },
+    {
+      "path": "sdk/ontology/objects/DiscreteMaxwellField.ts",
+      "sha256": "3081a7006ec53413207a1bc019182afdccc2bc3bbd79afb6b8252db304c01e9e"
+    },
+    {
+      "path": "sdk/ontology/objects/GaugePlaquette.ts",
+      "sha256": "2a512d7344e76a7d031324bbe4cc9b3ee19beb76a647eca25be8a9e6665aad1b"
+    },
+    {
+      "path": "sdk/ontology/objects/GlobalErrorBound.ts",
+      "sha256": "bfc7097b9dbf8548b7c5f2256363e27d1c3386cce56b8555084353a8d87f7f2b"
+    },
+    {
+      "path": "sdk/ontology/objects/LatticeCell.ts",
+      "sha256": "d10958788fd1fc9116ef9c6b2824467ae2cb5955b0384279671a0a1fa97d7218"
+    },
+    {
+      "path": "sdk/ontology/objects/RefinementInvariant.ts",
+      "sha256": "845d675566c406eeaa1af991c9f58c790e516ac54a26b4f0f8d2d7dcb0fa535a"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "85d6cd0fbcca390479053de778ec4b2c679bdd02696cd905a5ee80e16326a39c"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "0764727244ac1c99959902c8d34fd634743555f16cabc2f34be2a2ac50929d55"
+    },
+    {
+      "path": "sdk/ontology/objects/StabilityProof.ts",
+      "sha256": "eac226445ca074281c3b550053f87359e6ebf2d6cf55ffe5a1584109b9269adb"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
