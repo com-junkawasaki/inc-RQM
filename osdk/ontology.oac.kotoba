@@ -1,0 +1,142 @@
+; Pure Kotoba S-form Companion Ontology for com-junkawasaki/inc-RQM
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology com.junkawasaki.incrqmlatticegauge.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
+  (:authority "com-junkawasaki/inc-RQM")
+  (:iri-base "https://itonami.cloud/ns/inc-rqm-lattice-gauge#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :inc-rqm-lattice-gauge/LatticeCell
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :inc-rqm-lattice-gauge/cellId)
+    (:required [:inc-rqm-lattice-gauge/cellId :inc-rqm-lattice-gauge/gridIndex :inc-rqm-lattice-gauge/holonomyValue :inc-rqm-lattice-gauge/isCertified :inc-rqm-lattice-gauge/certifiedAt])
+    (:invariant "A cell is certified only if all four plaquette holonomies are within the certified tolerance.")
+    (:meaning "Defines the boundary of a lattice cell and its certification status."))
+
+  (class :inc-rqm-lattice-gauge/GaugePlaquette
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :inc-rqm-lattice-gauge/plaquetteId)
+    (:required [:inc-rqm-lattice-gauge/plaquetteId :inc-rqm-lattice-gauge/orientation :inc-rqm-lattice-gauge/phaseValue :inc-rqm-lattice-gauge/compositionWeight :inc-rqm-lattice-gauge/pathLength :inc-rqm-lattice-gauge/cellId])
+    (:invariant "The integer phase is defined modulo the gauge group order and is invariant under gauge transformation.")
+    (:meaning "Encodes the gauge-field composition and integer-phase structure on a plaquette."))
+
+  (class :inc-rqm-lattice-gauge/DiscreteMaxwellField
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :inc-rqm-lattice-gauge/fieldId)
+    (:required [:inc-rqm-lattice-gauge/fieldId :inc-rqm-lattice-gauge/sourceDensity :inc-rqm-lattice-gauge/boundaryMatrixRank :inc-rqm-lattice-gauge/continuumLimitConverged :inc-rqm-lattice-gauge/lastRefinementAt :inc-rqm-lattice-gauge/plaquetteId])
+    (:invariant "The source density J must lie in the image of the boundary matrix BᵀB.")
+    (:meaning "Encodes the sourced discrete Maxwell equation BᵀBA = J on the finite boundary matrix."))
+
+  (class :inc-rqm-lattice-gauge/RefinementInvariant
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :inc-rqm-lattice-gauge/invariantId)
+    (:required [:inc-rqm-lattice-gauge/invariantId :inc-rqm-lattice-gauge/commutingCondition :inc-rqm-lattice-gauge/curvaturePreserved :inc-rqm-lattice-gauge/actionPreserved :inc-rqm-lattice-gauge/sourceCouplingPreserved :inc-rqm-lattice-gauge/fieldId])
+    (:invariant "Curvature, action, source coupling, and variations are all preserved under refinement.")
+    (:meaning "Enforces the commuting condition B_f P = B_c under edge refinement."))
+
+  (class :inc-rqm-lattice-gauge/StabilityProof
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :inc-rqm-lattice-gauge/proofId)
+    (:required [:inc-rqm-lattice-gauge/proofId :inc-rqm-lattice-gauge/theoremName :inc-rqm-lattice-gauge/leanModule :inc-rqm-lattice-gauge/verified :inc-rqm-lattice-gauge/verifiedAt :inc-rqm-lattice-gauge/invariantId])
+    (:invariant "The global error bound epsilon decreases monotonically with refinement level.")
+    (:meaning "Tracks convergence of the discrete lattice theory to the continuum limit."))
+
+  (class :inc-rqm-lattice-gauge/GlobalErrorBound
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :inc-rqm-lattice-gauge/errorBoundId)
+    (:required [:inc-rqm-lattice-gauge/errorBoundId :inc-rqm-lattice-gauge/epsilonValue :inc-rqm-lattice-gauge/refinementLevel :inc-rqm-lattice-gauge/isTight :inc-rqm-lattice-gauge/lastUpdatedAt :inc-rqm-lattice-gauge/fieldId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A quantified global error bound for the discrete approximation, tracking refinement convergence."))
+
+  (relation :inc-rqm-lattice-gauge/cellContainsPlaquette
+    (:from :inc-rqm-lattice-gauge/LatticeCell)
+    (:to :inc-rqm-lattice-gauge/GaugePlaquette)
+    (:foreign-key :inc-rqm-lattice-gauge/cellId))
+
+  (relation :inc-rqm-lattice-gauge/plaquetteInducesField
+    (:from :inc-rqm-lattice-gauge/GaugePlaquette)
+    (:to :inc-rqm-lattice-gauge/DiscreteMaxwellField)
+    (:foreign-key :inc-rqm-lattice-gauge/plaquetteId))
+
+  (relation :inc-rqm-lattice-gauge/fieldConstrainedByInvariant
+    (:from :inc-rqm-lattice-gauge/DiscreteMaxwellField)
+    (:to :inc-rqm-lattice-gauge/RefinementInvariant)
+    (:foreign-key :inc-rqm-lattice-gauge/fieldId))
+
+  (relation :inc-rqm-lattice-gauge/invariantProvenByStability
+    (:from :inc-rqm-lattice-gauge/RefinementInvariant)
+    (:to :inc-rqm-lattice-gauge/StabilityProof)
+    (:foreign-key :inc-rqm-lattice-gauge/invariantId))
+
+  (relation :inc-rqm-lattice-gauge/fieldBoundedByError
+    (:from :inc-rqm-lattice-gauge/DiscreteMaxwellField)
+    (:to :inc-rqm-lattice-gauge/GlobalErrorBound)
+    (:foreign-key :inc-rqm-lattice-gauge/fieldId))
+
+  (cross-relation :inc-rqm-lattice-gauge/incRqmLatticeGaugeToRepositoryAnchor
+    (:from :inc-rqm-lattice-gauge/LatticeCell)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :inc-rqm-lattice-gauge/repositoryAnchorId))
+
+  (cross-relation :inc-rqm-lattice-gauge/incRqmLatticeGaugeToCanonicalParent
+    (:from :inc-rqm-lattice-gauge/LatticeCell)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :inc-rqm-lattice-gauge/canonicalTargetId))
+
+  (action :inc-rqm-lattice-gauge/certify-lattice-cell
+    (:target :inc-rqm-lattice-gauge/LatticeCell)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a lattice cell as boundary-certified and records the certification timestamp."))
+
+  (action :inc-rqm-lattice-gauge/compute-plaquette-phase
+    (:target :inc-rqm-lattice-gauge/GaugePlaquette)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Recomputes the integer phase value for a gauge plaquette from its composition weight and path data."))
+
+  (action :inc-rqm-lattice-gauge/derive-discrete-maxwell
+    (:target :inc-rqm-lattice-gauge/DiscreteMaxwellField)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Derives the sourced discrete Maxwell equation BᵀBA = J from boundary matrix data."))
+
+  (action :inc-rqm-lattice-gauge/verify-refinement-commuting
+    (:target :inc-rqm-lattice-gauge/RefinementInvariant)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Checks that the commuting condition B_f P = B_c holds and updates preservation flags."))
+
+  (action :inc-rqm-lattice-gauge/record-stability-verification
+    (:target :inc-rqm-lattice-gauge/StabilityProof)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a new Lean 4 machine-verification result for a stability proof."))
+
+  (action :inc-rqm-lattice-gauge/update-global-error-bound
+    (:target :inc-rqm-lattice-gauge/GlobalErrorBound)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates the epsilon value and refinement level for the global error bound."))
+
+)

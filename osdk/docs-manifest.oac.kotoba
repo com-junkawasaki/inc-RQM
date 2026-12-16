@@ -1,0 +1,36 @@
+; Markdown Documentation OaC Manifest for com-junkawasaki/inc-RQM
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology com.junkawasaki.incrqmlatticegauge.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "com-junkawasaki/inc-RQM")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 4)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 4862)
+    (:md/sha256 "a20c3e5214b14682f3b44dcbc2da7520f5f642f9e6cc6a8fdf28a375b6b1dcc4"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "docs/ADR-0001-inc-rqm-finite-maxwell-foundation.md")
+    (:md/role :adr)
+    (:md/bytes 2443)
+    (:md/sha256 "20b1fc431255e54c86eff72e727f8e9aafb90e2c4e76e91bd6dfcbca0b811eaf"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/INC_DISCRETE_MAXWELL.md")
+    (:md/role :doc)
+    (:md/bytes 4682)
+    (:md/sha256 "046b79293ebb38065008e1195ea6fb73b4f8d4415c9f13a24fe2ffa2aaa9084d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/TRL4.md")
+    (:md/role :doc)
+    (:md/bytes 2548)
+    (:md/sha256 "a7529f1de27c5659db6b6c6b15043c7fa859099224fb0f0fa6a875b302517ef6"))
+
+)
